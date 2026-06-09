@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="jp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Yuji+Mai&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>カップ麺用タイマー</title>
+</head>
+<body>
+    <div id="container">
+    <div id="index">
+        <h1>【どん兵衛用】タイマー</h1>
+    </div>
+    <img src="dombei.jpg">
+    <div id="image-credit">画像出典：<a href="https://www.illust365.net/">イラスト素材365日</a></div>
+    <div id="checkbox">
+        <h2>①以下の事項をよく確認してください。</h2>
+        <label>
+            <input type="checkbox" id="lid">フタを<U>半分だけ</U>開けましたか？
+        </label>
+        <br>
+        <label>
+            <input type="checkbox" id="soup">粉末スープを入れましたか？
+        </label>
+        <br>
+        <br>
+        <button id="okay" disabled>次へ</button>
+    </div>
+
+    </div>
+</body>
+
+<script>
+        const lidCheck = document.getElementById('lid');
+        const soupCheck = document.getElementById('soup');
+        const okayBtn = document.getElementById('okay');
+
+    
+        function checkStatus() {
+        
+            if (lidCheck.checked && soupCheck.checked) {
+                okayBtn.disabled = false; 
+            } else {
+                okayBtn.disabled = true;  
+            }
+        }
+        lidCheck.addEventListener('change', checkStatus);
+        soupCheck.addEventListener('change', checkStatus);
+
+        okayBtn.addEventListener('click',function(){
+            window.location.href='water.html';
+        })
+    </script>
+
+</html>

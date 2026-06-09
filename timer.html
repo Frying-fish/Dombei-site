@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="jp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Timer</title>
+</head>
+<body id="container">
+    <h1>5分待ってください</h1>
+
+    <div id="time-display" style="font-size: 60px; font-weight: bold;">05:00</div>
+    <hr>
+    <button id="back">Topへ戻る</button>
+    <script>
+        let timeLeft = 300; 
+        const timeDisplay = document.getElementById('time-display');
+
+        const countdown = setInterval(function() {
+            timeLeft--; 
+
+            // 分と秒の計算
+            let minutes = Math.floor(timeLeft / 60);
+            let seconds = timeLeft % 60;
+
+            let displayMinutes = String(minutes).padStart(2, '0');
+            let displaySeconds = String(seconds).padStart(2, '0');
+
+            timeDisplay.textContent = displayMinutes + ":" + displaySeconds;
+
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                timeDisplay.textContent = "00:00";
+                alert("5分経ちました！どん兵衛の完成です！");
+                
+            }
+        }, 1000);
+
+        const backBtn = document.getElementById('back')
+        
+        backBtn.addEventListener('click', function() {
+            window.location.href = 'index.html'; //
+        });
+
+    </script>
+</body>
+</html>

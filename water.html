@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="jp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>【どん兵衛用】タイマー</title>
+</head>
+<body id="container">
+    <div id="water">
+        <h2>②お湯を沸かしてください。</h2>
+        <hr>
+        <p>お湯が沸いたら、線まで入れてください。</p>
+        <p>用意ができたら、次へを押してください。</p>
+    </div>
+    <div id="kettle">
+        <img src="water.png">
+    </div>
+
+    <button id="okay">次へ</button>
+</body>
+
+<script>
+        const okayBtn = document.getElementById('okay');
+
+   
+        okayBtn.addEventListener('click', function() {
+            window.location.href = 'timer.html'; //
+        });
+</script>
+
+</html>
